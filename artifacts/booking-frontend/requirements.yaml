@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For page transitions, smooth enter animations, and interactive seat selection bounces"
+  "date-fns": "For elegant date and time formatting"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For conditional class merging alongside clsx"
+  "lucide-react": "For beautiful crisp iconography"
+
+images:
+  - path: "artifacts/booking-frontend/public/images/hero-bg.png"
+    description: "Abstract modern architectural pattern with soft indigo and deep blue gradients, subtle glassmorphism elements, clean high-end travel booking aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/booking-frontend/public/images/logo.png"
+    description: "Minimalist geometric logo mark for a modern ticketing platform in deep blue and vibrant indigo, clean vector style, transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - "Assuming generated hooks from @workspace/api-client-react are accessible and functional."
+  - "Using wouter for routing to adhere to strict constraints."

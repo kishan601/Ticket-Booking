@@ -48,6 +48,29 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Features
+
+### Ticket Booking System API
+
+- **Shows/Trips/Slots**: Admin endpoint to create shows (bus trips, movie shows, doctor appointments) with name, start time, and seat count
+- **Bookings**: Users can list available shows and book one or more seats
+- **Concurrency safety**: Uses PostgreSQL `SELECT FOR UPDATE` row-level locking inside transactions to prevent overbooking under concurrent load
+- **Booking statuses**: `PENDING`, `CONFIRMED`, `FAILED`
+- **Auto-expiry worker**: Background timer marks `PENDING` bookings as `FAILED` after 2 minutes, restoring seats (runs every 30s using `SKIP LOCKED`)
+- **Cancellation**: Cancel bookings and restore seat inventory
+
+### API Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/healthz | Health check |
+| GET | /api/shows | List all shows |
+| POST | /api/shows | Create a show (admin) |
+| GET | /api/shows/:id | Get a show |
+| POST | /api/bookings | Book seats (concurrency-safe) |
+| GET | /api/bookings/:id | Get booking status |
+| POST | /api/bookings/:id/cancel | Cancel a booking |
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

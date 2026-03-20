@@ -1,0 +1,104 @@
+Part 1: Ticket Booking System(Backend)
+
+Duration: 24 hours from the time of assignment
+Tech Stack: Node.js, Express.js , Postgres
+Objective:
+Design and implement a basic ticket booking system that simulates the core functionality of platforms like RedBus or BookMyShow or Doctor Appointment booking. The system must handle high concurrency scenarios to prevent race conditions and overbooking.
+Assignment Scope
+1. Functional Requirements
+Show/Trip/Slot Management
+
+
+Admin should be able to create shows or bus trips.
+
+
+Each entry must include:
+
+
+Show or Bus Name or doctor name
+
+
+Start Time
+
+
+Total Number of Seats (e.g., 40)
+
+
+User Operations
+
+
+Users can retrieve a list of available shows/trips.
+
+
+Users can attempt to book one or more seats for a selected show/trip.
+
+
+The system must ensure that no overbooking can occur due to concurrent booking requests.
+
+
+Booking status should include: PENDING, CONFIRMED, or FAILED.
+
+
+Concurrency Handling
+
+
+Your solution must handle multiple booking requests for the same seat(s) at the same time.
+
+
+Implement a strategy to ensure data consistency and atomicity of seat booking operations.
+
+
+(Optional Bonus) Booking Expiry
+
+
+Automatically mark a booking as FAILED if it remains in PENDING status for more than 2 minutes.
+
+
+2. System Design Document (Written Component)
+In addition to the working code, submit a brief technical document that outlines how you would scale this system to support a production-grade application similar to RedBus or BookMyShow.
+Include the following in your write-up:
+High-level system architecture and key components
+
+
+Database design and how you would scale it (e.g., sharding, replication)
+
+
+Concurrency control mechanisms (e.g., locks, transactions, queues)
+
+
+Caching strategy (if any)
+
+
+Optional: Message queue usage for decoupling critical operations
+
+
+You may include a basic architecture diagram if needed.
+3. Deliverables
+Source code hosted in a public GitHub repository
+
+
+A README.md file with:
+
+
+Setup instructions
+
+
+API documentation (Swagger or Postman Collection preferred)
+
+
+A short technical write-up (PDF or Markdown format) as described above
+Must be hosted and accessible 
+Evaluation Criteria
+Functionality and correctness of API implementation
+
+
+Handling of concurrency and prevention of overbooking
+
+
+Code structure, organization, and clarity
+
+
+Quality of technical design and scalability considerations
+
+
+Bonus points for use of transactions, locking, and well-documented APIs

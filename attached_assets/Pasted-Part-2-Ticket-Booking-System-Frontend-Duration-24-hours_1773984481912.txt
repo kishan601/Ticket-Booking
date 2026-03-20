@@ -1,0 +1,184 @@
+Part 2: Ticket Booking System (Frontend)
+Duration: 24 hours from the time of backend completion
+Tech Stack: React.js, TypeScript
+ Required Concepts:
+React fundamentals
+
+
+State management with Context API
+
+
+Error handling (both UI and API level)
+
+
+React lifecycle hooks (via functional components and hooks)
+
+
+Routing with react-router-dom
+
+
+Efficient API calls (avoid unnecessary re-fetching)
+
+
+DOM manipulation where necessary
+
+
+Clean component structure
+
+
+Objective
+Build a frontend application to interact with the backend Ticket Booking System. The app should provide Admin and User views, allowing users to browse shows/trips, book seats, and see booking status in real time.
+Functional Requirements
+1. Admin Features
+Create a new show/trip with:
+
+
+Show/Bus/Doctor Name
+
+
+Start Time
+
+
+Total Seats(not applicable for doctor appointment)
+
+
+View a list of all shows/trips/slots.
+
+
+Simple form validation and error handling (invalid inputs, missing fields, etc.).
+
+
+2. User Features
+View available shows/trips/slots.
+
+
+Select a show/trip/slot and see available seats visually (grid/seat layout).
+
+
+Book one or more seats(not applicable for doctor appointment).
+
+
+Show booking status (PENDING, CONFIRMED, FAILED).
+
+
+Handle errors gracefully (e.g., seats already booked, API errors).
+
+
+3. Routing
+/admin → Admin dashboard (create and list shows)
+
+
+/ → List of shows/trips/slot for users
+
+
+/booking/:id → Booking page for a specific show/trip
+
+
+4. State Management
+Use React Context API for:
+
+
+Authentication state (basic mock auth, no real login required)
+
+
+Global show/trip/slot data and booking state
+
+
+5. API Integration
+Consume the backend APIs you’ve built (Node.js/Express/Postgres) for:
+
+
+Show/slot creation
+
+
+Fetching shows
+
+
+Booking seats
+
+
+Use efficient API calls:
+
+
+Avoid unnecessary re-fetching when navigating between pages
+
+
+Use caching/memoization where appropriate
+
+
+6. Error Handling
+Show user-friendly error messages for:
+
+
+API failures
+
+
+Invalid form submissions
+
+
+Booking conflicts due to concurrency
+
+
+Display loading and empty states for lists
+
+
+7. DOM Interaction
+Implement seat selection in the booking page with direct DOM updates for highlighting selected seats before confirming booking.
+
+
+Ensure proper cleanup when navigating away.
+
+
+Bonus (Optional)
+Implement live updates for seat availability (e.g., via polling or WebSocket mock).
+
+
+Add seat selection animations.
+
+
+Create a responsive design for mobile and desktop views.
+Deliverables
+Source code hosted in a public GitHub repository
+
+
+README.md containing:
+
+
+Setup instructions
+
+
+Any assumptions made
+
+
+Known limitations
+
+
+Postman collection or API documentation link
+
+
+Screenshots or short GIF of the application in use
+
+
+Evaluation Criteria
+Correctness of implementation
+
+
+Use of Context API and TypeScript types/interfaces
+
+
+Proper error handling and form validation
+
+
+Efficient API usage (no redundant requests)
+
+
+Clean, modular code with reusable components
+
+
+Good use of lifecycle hooks (via React hooks)
+
+
+UI/UX quality and responsiveness
+
+
+Successful deployment of both frontend and backend

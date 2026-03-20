@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Ticket Booking System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: shows
+    description: Show/Trip/Slot management
+  - name: bookings
+    description: Booking operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,165 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /shows:
+    get:
+      operationId: listShows
+      tags: [shows]
+      summary: List available shows
+      description: Returns all shows/trips with available seats
+      responses:
+        "200":
+          description: List of shows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Show"
+                required:
+                  - shows
+    post:
+      operationId: createShow
+      tags: [shows]
+      summary: Create a show/trip/slot (Admin)
+      description: Admin endpoint to create a new show, bus trip, or doctor slot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShowRequest"
+      responses:
+        "201":
+          description: Show created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Show"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /shows/{showId}:
+    get:
+      operationId: getShow
+      tags: [shows]
+      summary: Get a show by ID
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Show details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Show"
+        "404":
+          description: Show not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Book seats for a show
+      description: Attempt to book one or more seats for a selected show. Handles concurrency to prevent overbooking.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBookingRequest"
+      responses:
+        "201":
+          description: Booking created (CONFIRMED or PENDING)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Validation error or no seats available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Show not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bookings/{bookingId}:
+    get:
+      operationId: getBooking
+      tags: [bookings]
+      summary: Get booking status
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          description: Booking not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bookings/{bookingId}/cancel:
+    post:
+      operationId: cancelBooking
+      tags: [bookings]
+      summary: Cancel a booking
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Cannot cancel this booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Booking not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +197,110 @@ components:
       required:
         - status
 
+    Show:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: Name of the show, bus trip, or doctor
+        startTime:
+          type: string
+          format: date-time
+          description: Start time of the show/trip/slot
+        totalSeats:
+          type: integer
+          description: Total number of seats
+        availableSeats:
+          type: integer
+          description: Currently available seats
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - startTime
+        - totalSeats
+        - availableSeats
+        - createdAt
+
+    CreateShowRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Name of the show, bus, or doctor
+        startTime:
+          type: string
+          format: date-time
+          description: Start time
+        totalSeats:
+          type: integer
+          minimum: 1
+          description: Total number of seats available
+      required:
+        - name
+        - startTime
+        - totalSeats
+
+    Booking:
+      type: object
+      properties:
+        id:
+          type: integer
+        showId:
+          type: integer
+        userName:
+          type: string
+        seatsBooked:
+          type: integer
+        status:
+          type: string
+          enum: [PENDING, CONFIRMED, FAILED]
+        createdAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - showId
+        - userName
+        - seatsBooked
+        - status
+        - createdAt
+
+    CreateBookingRequest:
+      type: object
+      properties:
+        showId:
+          type: integer
+          description: ID of the show to book
+        userName:
+          type: string
+          minLength: 1
+          description: Name of the user making the booking
+        seatsBooked:
+          type: integer
+          minimum: 1
+          description: Number of seats to book
+      required:
+        - showId
+        - userName
+        - seatsBooked
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message

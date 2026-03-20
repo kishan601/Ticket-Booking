@@ -7,12 +7,7 @@ import {
   useCreateShow, 
   getListShowsQueryKey 
 } from "@workspace/api-client-react";
-import { useAuth } from "@/lib/auth-context";
-import { useLocation } from "wouter";
-
 export default function Admin() {
-  const { isAdmin } = useAuth();
-  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { data, isLoading } = useListShows();
   const createShowMutation = useCreateShow();
@@ -26,15 +21,6 @@ export default function Admin() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-
-  // Security redirect
-  React.useEffect(() => {
-    if (!isAdmin) {
-      setLocation("/");
-    }
-  }, [isAdmin, setLocation]);
-
-  if (!isAdmin) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

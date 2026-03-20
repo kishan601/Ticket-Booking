@@ -1,24 +1,26 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
-type Role = "user" | "admin";
+export type Role = "user" | "admin";
 
 interface AuthContextType {
-  role: Role;
-  toggleRole: () => void;
+  role: Role | null;
   isAdmin: boolean;
+  selectRole: (role: Role) => void;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [role, setRole] = useState<Role>("user");
+  const [role, setRole] = useState<Role | null>(null);
 
-  const toggleRole = () => {
-    setRole((prev) => (prev === "user" ? "admin" : "user"));
-  };
+  const selectRole = (r: Role) => setRole(r);
+  const logout = () => setRole(null);
 
   return (
-    <AuthContext.Provider value={{ role, toggleRole, isAdmin: role === "admin" }}>
+    <AuthContext.Provider
+      value={{ role, isAdmin: role === "admin", selectRole, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );
